@@ -1,3 +1,15 @@
 spring:
   application:
     name: flashmart
+  datasource:
+    url: jdbc:postgresql://localhost:5432/flashmart
+    username: flashmart
+    password: flashmart
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6380

@@ -13,3 +13,7 @@ spring:
     redis:
       host: localhost
       port: 6380
+management:
+  endpoint:
+    health:
+      show-details: always

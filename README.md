@@ -158,4 +158,4 @@ src/main/java/com/khoa/flashmart/
 
 **Khoa Tran** — M.S. Computer Science, University of the Pacific
 
-Questions or feedback? Open an issue or connect with me on LinkedIn.
+Questions or feedback? Open an issue or connect with me on [LinkedIn](https://www.linkedin.com/in/dangkhoa241).

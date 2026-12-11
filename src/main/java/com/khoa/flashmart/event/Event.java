@@ -39,7 +39,7 @@ public class Event {
 
     public Event(String name, int totalSeats, Instant startsAt) {
         if (totalSeats <= 0) {
-            throw new IllegalArgumentException("Total seats cannot be negative.");
+            throw new IllegalArgumentException("Total seats must be positive.");
         }
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Event name cannot be null or blank.");

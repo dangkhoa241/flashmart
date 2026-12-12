@@ -20,8 +20,14 @@ public class EventService {
 
     @Transactional
     public void buy(Long eventId) {
-        Event event = repository.findByIdForUpdate(eventId)
-                .orElseThrow(() -> new EventNotFoundException(eventId));
-        event.reserveSeat();
+        int updated = repository.decrementSeats(eventId);
+
+        if (updated == 0) {
+            if (!repository.existsById(eventId)) {
+                throw new EventNotFoundException(eventId);
+            } else {
+                throw new SoldOutException(eventId);
+            }
+        }
     }
 }

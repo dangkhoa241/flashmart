@@ -1,6 +1,6 @@
 package com.khoa.flashmart.event;
 
-import org.springframework.transaction.annotation.Transactional;
+import com.khoa.flashmart.event.stock.StockStrategy;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -8,9 +8,11 @@ import java.time.Instant;
 @Service
 public class EventService {
     private final EventRepository repository;
+    private final StockStrategy stockStrategy;
 
-    public EventService(EventRepository repository) {
+    public EventService(EventRepository repository, StockStrategy stockStrategy) {
         this.repository = repository;
+        this.stockStrategy = stockStrategy;
     }
 
     public Event create(String name, int totalSeats, Instant startsAt) {
@@ -18,16 +20,7 @@ public class EventService {
         return repository.save(event);
     }
 
-    @Transactional
     public void buy(Long eventId) {
-        int updated = repository.decrementSeats(eventId);
-
-        if (updated == 0) {
-            if (!repository.existsById(eventId)) {
-                throw new EventNotFoundException(eventId);
-            } else {
-                throw new SoldOutException(eventId);
-            }
-        }
+        stockStrategy.reserve(eventId);
     }
 }

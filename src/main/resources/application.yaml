@@ -17,3 +17,6 @@ management:
   endpoint:
     health:
       show-details: always
+flashmart:
+  stock:
+    strategy: atomic

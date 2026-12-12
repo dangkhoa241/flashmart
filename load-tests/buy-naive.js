@@ -31,8 +31,10 @@ export function setup() {
 
 // what EACH virtual user does
 export default function (data) {
-    const res = http.post(`${BASE}/${data.eventId}/buy`);
-    if (res.status === 200) ticketsSold.add(1);
+    const res = http.post(`${BASE}/${data.eventId}/buy`, null, {
+        headers: { 'X-User-Id': `user-${__VU}-${__ITER}` },
+    });
+    if (res.status === 201) ticketsSold.add(1);
     else if (res.status === 409) soldOut.add(1);
     else otherErrors.add(1);
 }

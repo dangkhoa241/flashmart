@@ -1,5 +1,6 @@
 package com.khoa.flashmart.event;
 
+import com.khoa.flashmart.order.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +32,11 @@ public class EventController {
     }
 
     @PostMapping("/{id}/buy")
-    public void buy(@PathVariable Long id) {
-        service.buy(id);
+    public ResponseEntity<OrderResponse> buy(@PathVariable Long id, @RequestHeader("X-User-Id") String userId) {
+        Order order = service.buy(id, userId);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(new OrderResponse(order.getId(), order.getEventId(), order.getUserId(), order.getCreatedAt()));
     }
+
+    public record OrderResponse(Long orderId, Long eventId, String userId, Instant createdAt) {}
 }

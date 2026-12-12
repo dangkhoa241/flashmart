@@ -20,7 +20,7 @@ public class EventService {
 
     @Transactional
     public void buy(Long eventId) {
-        Event event = repository.findById(eventId)
+        Event event = repository.findByIdForUpdate(eventId)
                 .orElseThrow(() -> new EventNotFoundException(eventId));
         event.reserveSeat();
     }

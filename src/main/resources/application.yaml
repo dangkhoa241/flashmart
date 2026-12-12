@@ -19,4 +19,4 @@ management:
       show-details: always
 flashmart:
   stock:
-    strategy: atomic
+    strategy: redis-lua

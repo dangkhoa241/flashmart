@@ -17,7 +17,9 @@ public class EventService {
 
     public Event create(String name, int totalSeats, Instant startsAt) {
         Event event = new Event(name, totalSeats, startsAt);
-        return repository.save(event);
+        Event savedEvent = repository.save(event);
+        stockStrategy.initialize(savedEvent);
+        return savedEvent;
     }
 
     public void buy(Long eventId) {
